@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Men's Fashion Store</title>
+<title>UrbanThread | Men's Fashion</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -28,13 +29,14 @@ header {
 }
 
 .logo {
-  font-size: 25px;
+  font-size: 30px;
   font-weight: bold;
+  color: #ffffff;
 }
 
 input {
   flex: 1;
-  min-width: 150px;
+  min-width: 140px;
   padding: 12px;
   border: 1px solid #ccc;
   border-radius: 8px;
@@ -59,11 +61,11 @@ button:hover {
   background: linear-gradient(120deg, #172238, #315fa8);
   color: white;
   text-align: center;
-  padding: 45px 15px;
+  padding: 50px 15px;
 }
 
 .hero h1 {
-  font-size: 36px;
+  font-size: 38px;
   margin: 0 0 10px;
 }
 
@@ -80,7 +82,7 @@ main {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
   gap: 18px;
 }
 
@@ -122,6 +124,7 @@ main {
   margin: 20px 5%;
   padding: 20px;
   border-radius: 14px;
+  scroll-margin-top: 120px;
 }
 
 li {
@@ -140,7 +143,7 @@ footer {
 <body>
 
 <header>
-  <div class="logo">MEN'S STYLE</div>
+  <div class="logo">UrbanThread</div>
 
   <input id="search"
     placeholder="Search men's fashion..."
@@ -152,23 +155,24 @@ footer {
 </header>
 
 <section class="hero">
-  <h1>Men's Fashion Collection</h1>
-  <p>Explore the latest styles for men</p>
+  <h1>UrbanThread</h1>
+  <p>Your Style. Your Street.</p>
+  <p>Men's Fashion Collection</p>
 </section>
 
 <div class="categories">
-  <button onclick="filter('All')">All</button>
-  <button onclick="filter('T-Shirts')">T-Shirts</button>
-  <button onclick="filter('Shirts')">Shirts</button>
-  <button onclick="filter('Jeans')">Jeans</button>
-  <button onclick="filter('Hoodies')">Hoodies</button>
-  <button onclick="filter('Jackets')">Jackets</button>
-  <button onclick="filter('Shoes')">Shoes</button>
-  <button onclick="filter('Blazers')">Blazers</button>
+  <button onclick="filterProducts('All')">All</button>
+  <button onclick="filterProducts('T-Shirts')">T-Shirts</button>
+  <button onclick="filterProducts('Shirts')">Shirts</button>
+  <button onclick="filterProducts('Jeans')">Jeans</button>
+  <button onclick="filterProducts('Hoodies')">Hoodies</button>
+  <button onclick="filterProducts('Jackets')">Jackets</button>
+  <button onclick="filterProducts('Shoes')">Shoes</button>
+  <button onclick="filterProducts('Blazers')">Blazers</button>
 </div>
 
 <main>
-  <h2>Men's Products</h2>
+  <h2>Trending Men's Fashion</h2>
   <div class="grid" id="products"></div>
   <p id="empty" hidden>No products found.</p>
 </main>
@@ -180,7 +184,9 @@ footer {
   <button onclick="clearCart()">Clear Cart</button>
 </section>
 
-<footer>© Men's Style Store</footer>
+<footer>
+  © UrbanThread | Your Style. Your Street.
+</footer>
 
 <script>
 const products = [
@@ -237,7 +243,7 @@ const products = [
 let category = "All";
 let cart = [];
 
-function filter(value) {
+function filterProducts(value) {
   category = value;
   showProducts();
 }
